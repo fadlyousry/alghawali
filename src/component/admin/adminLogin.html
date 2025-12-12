@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول الإدارة - الغوالي</title>
+    
+    <!-- Bootstrap RTL -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            display: block;
+            border-radius: 50%;
+            background: white;
+            padding: 10px;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .form-control:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, #1976d2, #0d47a1);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+        }
+        
+        .error-msg {
+            color: #d32f2f;
+            background: #ffebee;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-header">
+            <img src="../assets/images/logo.svg" alt="الغوالي" class="logo">
+            <h4><i class="fas fa-lock me-2"></i> تسجيل دخول الإدارة</h4>
+            <p class="mb-0">لوحة تحكم الغوالي</p>
+        </div>
+        
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input 
+                            type="email" 
+                            class="form-control" 
+                            id="email" 
+                            placeholder="ادخل بريدك الإلكتروني"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">كلمة المرور</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-key"></i></span>
+                        <input 
+                            type="password" 
+                            class="form-control" 
+                            id="password" 
+                            placeholder="ادخل كلمة المرور"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2 mb-3">
+                    <button type="submit" class="btn btn-login text-white">
+                        <i class="fas fa-sign-in-alt me-2"></i> تسجيل الدخول
+                    </button>
+                </div>
+                
+                <div id="errorMsg" class="error-msg" style="display: none;"></div>
+                
+                <div class="text-center mt-3">
+                    <a href="../index.html" class="text-decoration-none">
+                        <i class="fas fa-home me-1"></i> العودة للموقع الرئيسي
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase Client Script -->
+    <script type="module">
+        // استيراد Supabase client
+        import { supabase } from '../subabase/supabaseClient.js';
+        
+        const loginForm = document.getElementById("loginForm");
+        const errorMsg = document.getElementById("errorMsg");
+        const submitBtn = loginForm.querySelector('button[type="submit"]');
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            
+            // إخفاء رسالة الخطأ
+            errorMsg.style.display = 'none';
+            errorMsg.textContent = "";
+            
+            // تفعيل حالة التحميل
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> جاري تسجيل الدخول...';
+            submitBtn.disabled = true;
+            
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            try {
+                console.log('🔐 محاولة تسجيل الدخول...');
+                
+                // تسجيل الدخول باستخدام Supabase Auth
+                const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+                    email,
+                    password,
+                });
+
+                if (authError) {
+                    console.error('❌ خطأ في المصادقة:', authError);
+                    throw new Error(authError.message || 'فشل تسجيل الدخول');
+                }
+
+                console.log('✅ تم تسجيل الدخول بنجاح، جارٍ التحقق من الصلاحيات...');
+
+                // التحقق إذا كان المستخدم موجود في جدول Admin
+                const { data: userData, error: userError } = await supabase
+                    .from("admin_users")  // غيرت من "users" إلى "admin_users"
+                    .select("id, email, role")
+                    .eq("email", email)
+                    .single();
+
+                if (userError) {
+                    console.error('❌ خطأ في جلب بيانات المستخدم:', userError);
+                    
+                    // محاولة التحقق من جدول users إذا كان موجوداً
+                    const { data: fallbackData, error: fallbackError } = await supabase
+                        .from("users")  // حاول مع جدول users إذا كان موجوداً
+                        .select("is_admin")
+                        .eq("email", email)
+                        .single();
+                        
+                    if (fallbackError || !fallbackData?.is_admin) {
+                        throw new Error("ليس لديك صلاحية الدخول إلى لوحة التحكم");
+                    }
+                }
+                
+                // إذا وصلنا هنا، المستخدم مصرح له
+                console.log('✅ تم التحقق من الصلاحيات بنجاح');
+                
+                // حفظ بيانات الجلسة
+                localStorage.setItem('admin_authenticated', 'true');
+                localStorage.setItem('admin_email', email);
+                localStorage.setItem('admin_user_id', authData.user.id);
+                
+                // رسالة نجاح
+                errorMsg.style.display = 'block';
+                errorMsg.style.backgroundColor = '#e8f5e9';
+                errorMsg.style.color = '#2e7d32';
+                errorMsg.textContent = 'تم تسجيل الدخول بنجاح! جاري التوجيه...';
+                
+                // الانتقال بعد تأخير بسيط
+                setTimeout(() => {
+                    window.location.href = "settings.html";
+                }, 1500);
+                
+            } catch (error) {
+                // عرض رسالة الخطأ
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = error.message;
+                console.error('❌ خطأ:', error);
+                
+                // تسجيل الخروج في حالة الفشل
+                try {
+                    await supabase.auth.signOut();
+                } catch (signOutError) {
+                    console.error('❌ خطأ في تسجيل الخروج:', signOutError);
+                }
+            } finally {
+                // استعادة حالة الزر
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // التحقق من الجلسة الحالية
+        window.addEventListener('load', async () => {
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                if (session) {
+                    console.log('🔄 جلسة نشطة موجودة، جاري التحقق...');
+                    
+                    // إذا كان هناك جلسة نشطة، تحقق من الصلاحيات
+                    const { data: userData } = await supabase
+                        .from("admin_users")
+                        .select("id, email")
+                        .eq("email", session.user.email)
+                        .single();
+                    
+                    if (userData) {
+                        // توجيه مباشر إلى صفحة الإعدادات
+                        window.location.href = "settings.html";
+                    }
+                }
+            } catch (error) {
+                console.log('⚠️ لا توجد جلسة نشطة أو حدث خطأ:', error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>لوحة تحكم الصور الشاملة - الغوالي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+<style>
+        body { font-family: 'Cairo', sans-serif; background: #f8f9fa; }
+        .control-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .control-card h4 { color: #C5A14E; margin-bottom: 15px; font-size: 1.1rem; }
+        .image-preview { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; border: 2px dashed #ddd; }
+        .btn-primary { background: linear-gradient(135deg, #C5A14E, #E4C88C); border: none; border-radius: 25px; }
+        .btn-success { border-radius: 25px; }
+        h1 { color: #002B5B; margin-bottom: 30px; }
+        .section-header { background: linear-gradient(135deg, #C5A14E, #E4C88C); color: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        .loading { opacity: 0.5; pointer-events: none; }
+    </style>
+</head>
+<body>
+<div class="container py-4">
+<h1 class="text-center"><i class="fas fa-images"></i> لوحة تحكم الصور الشاملة</h1>
+<!-- Logo Section -->
+<div class="section-header">
+<h3><i class="fas fa-star"></i> اللوجو الرئيسي</h3>
+</div>
+<div class="row">
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>لوجو الموقع</h4>
+<img class="image-preview mb-3" id="logoImg" src="assets/images/logo.svg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="logoFile" onchange="previewImg('logo')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('logo')">حفظ اللوجو</button>
+</div>
+</div>
+</div>
+<!-- Main Page Images -->
+<div class="section-header">
+<h3><i class="fas fa-home"></i> صور الصفحة الرئيسية</h3>
+</div>
+<div class="row">
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>خلفية الصفحة الرئيسية</h4>
+<img class="image-preview mb-3" id="heroImg" src="assets/images/hero-bg.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="heroFile" onchange="previewImg('hero')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('hero')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة "لماذا تختار الغوالي"</h4>
+<img class="image-preview mb-3" id="whyImg" src="assets/images/why-choose-us.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="whyFile" onchange="previewImg('why')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('why')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة قسم "من نحن"</h4>
+<img class="image-preview mb-3" id="aboutImg" src="assets/images/about-us.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="aboutFile" onchange="previewImg('about')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('about')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة "هل تحتاج مساعدة"</h4>
+<img class="image-preview mb-3" id="helpImg" src="assets/images/help.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="helpFile" onchange="previewImg('help')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('help')">حفظ</button>
+</div>
+</div>
+</div>
+<!-- Service Images -->
+<div class="section-header">
+<h3><i class="fas fa-briefcase"></i> صور الخدمات</h3>
+</div>
+<div class="row">
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة خدمة التنظيف</h4>
+<img class="image-preview mb-3" id="cleaningServiceImg" src="assets/images/cleaning-service.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="cleaningServiceFile" onchange="previewImg('cleaningService')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('cleaningService')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة خدمة رجال الأعمال</h4>
+<img class="image-preview mb-3" id="businessServiceImg" src="assets/images/business-service.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="businessServiceFile" onchange="previewImg('businessService')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('businessService')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة الخدمات المنزلية</h4>
+<img class="image-preview mb-3" id="domesticServiceImg" src="assets/images/domestic-service.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="domesticServiceFile" onchange="previewImg('domesticService')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('domesticService')">حفظ</button>
+</div>
+</div>
+</div>
+<!-- Blog Images -->
+<div class="section-header">
+<h3><i class="fas fa-blog"></i> صور البلوج</h3>
+</div>
+<div class="row">
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>خلفية صفحة البلوج</h4>
+<img class="image-preview mb-3" id="blogHeroImg" src="assets/images/blog-hero-bg.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="blogHeroFile" onchange="previewImg('blogHero')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('blogHero')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة المقال المميز</h4>
+<img class="image-preview mb-3" id="featuredArticleImg" src="assets/images/featured-article.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="featuredArticleFile" onchange="previewImg('featuredArticle')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('featuredArticle')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة نصائح التنظيف</h4>
+<img class="image-preview mb-3" id="cleaningTipsImg" src="assets/images/cleaning-tips.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="cleaningTipsFile" onchange="previewImg('cleaningTips')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('cleaningTips')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة دليل رجال الأعمال</h4>
+<img class="image-preview mb-3" id="businessGuideImg" src="assets/images/business-guide.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="businessGuideFile" onchange="previewImg('businessGuide')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('businessGuide')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة العناية المنزلية</h4>
+<img class="image-preview mb-3" id="domesticCareImg" src="assets/images/domestic-care.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="domesticCareFile" onchange="previewImg('domesticCare')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('domesticCare')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة أمان المنزل</h4>
+<img class="image-preview mb-3" id="homeSafetyImg" src="assets/images/home-safety.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="homeSafetyFile" onchange="previewImg('homeSafety')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('homeSafety')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة التنظيف الصديق للبيئة</h4>
+<img class="image-preview mb-3" id="ecoCleaningImg" src="assets/images/eco-cleaning.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="ecoCleaningFile" onchange="previewImg('ecoCleaning')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('ecoCleaning')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صورة الخدمات القانونية</h4>
+<img class="image-preview mb-3" id="legalServicesImg" src="assets/images/legal-services.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="legalServicesFile" onchange="previewImg('legalServices')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('legalServices')">حفظ</button>
+</div>
+</div>
+</div>
+<!-- Service Page Images -->
+<div class="section-header">
+<h3><i class="fas fa-cog"></i> صور صفحات الخدمات</h3>
+</div>
+<div class="row">
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صور العمالة المنزلية</h4>
+<img class="image-preview mb-3" id="housekeeperImg" src="assets/images/housekeeper-1.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="housekeeperFile" onchange="previewImg('housekeeper')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('housekeeper')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صور الطباخات</h4>
+<img class="image-preview mb-3" id="cookImg" src="assets/images/cook-1.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="cookFile" onchange="previewImg('cook')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('cook')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صور السائقات</h4>
+<img class="image-preview mb-3" id="driverImg" src="assets/images/driver-1.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="driverFile" onchange="previewImg('driver')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('driver')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صور مربيات الأطفال</h4>
+<img class="image-preview mb-3" id="nannyImg" src="assets/images/nanny-1.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="nannyFile" onchange="previewImg('nanny')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('nanny')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صور الممرضات</h4>
+<img class="image-preview mb-3" id="nurseImg" src="assets/images/nurse-1.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="nurseFile" onchange="previewImg('nurse')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('nurse')">حفظ</button>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="control-card">
+<h4>صور عاملات التنظيف</h4>
+<img class="image-preview mb-3" id="cleanerImg" src="assets/images/cleaner-1.jpg"/>
+<input accept="image/*" aria-label="input field" class="form-control mb-2" id="cleanerFile" onchange="previewImg('cleaner')" type="file"/>
+<button class="btn btn-success w-100" onclick="saveImg('cleaner')">حفظ</button>
+</div>
+</div>
+</div>
+<!-- Control Buttons -->
+<div class="text-center mt-4">
+<a class="btn btn-primary btn-lg me-3" href="index.html">عرض الموقع</a>
+<a class="btn btn-outline-primary btn-lg me-3" href="full-control.html">لوحة التحكم الكاملة</a>
+<button class="btn btn-outline-danger btn-lg" onclick="resetAllImages()">إعادة تعيين جميع الصور</button>
+</div>
+</div>
+<script>
+        // Image handling
+        function previewImg(type) {
+            const file = document.getElementById(type + 'File').files[0];
+            const img = document.getElementById(type + 'Img');
+            
+            if (file) {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const tempImg = new Image();
+                
+                tempImg.onload = function() {
+                    const maxWidth = 800;
+                    const maxHeight = 600;
+                    let { width, height } = tempImg;
+                    
+                    if (width > maxWidth || height > maxHeight) {
+                        const ratio = Math.min(maxWidth / width, maxHeight / height);
+                        width *= ratio;
+                        height *= ratio;
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(tempImg, 0, 0, width, height);
+                    
+                    const compressedData = canvas.toDataURL('image/jpeg', 0.7);
+                    img.src = compressedData;
+                };
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    tempImg.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function saveImg(type) {
+            const img = document.getElementById(type + 'Img');
+            const data = img.src;
+            
+            if (data.startsWith('data:')) {
+                try {
+                    const imageMap = {
+                        'logo': 'siteLogo',
+                        'hero': 'siteImage_heroBg',
+                        'why': 'siteImage_whyChooseUs',
+                        'about': 'siteImage_aboutUs',
+                        'help': 'siteImage_help',
+                        'cleaningService': 'siteImage_cleaningService',
+                        'businessService': 'siteImage_businessService',
+                        'domesticService': 'siteImage_domesticService',
+                        'blogHero': 'siteImage_blogHeroBg',
+                        'featuredArticle': 'siteImage_featuredArticle',
+                        'cleaningTips': 'siteImage_cleaningTips',
+                        'businessGuide': 'siteImage_businessGuide',
+                        'domesticCare': 'siteImage_domesticCare',
+                        'homeSafety': 'siteImage_homeSafety',
+                        'ecoCleaning': 'siteImage_ecoCleaning',
+                        'legalServices': 'siteImage_legalServices',
+                        'housekeeper': 'siteImage_housekeeper',
+                        'cook': 'siteImage_cook',
+                        'driver': 'siteImage_driver',
+                        'nanny': 'siteImage_nanny',
+                        'nurse': 'siteImage_nurse',
+                        'cleaner': 'siteImage_cleaner'
+                    };
+                    
+                    if (imageMap[type]) {
+                        localStorage.setItem(imageMap[type], data);
+                        alert('تم حفظ الصورة بنجاح!');
+                    }
+                } catch (error) {
+                    alert('خطأ: الصورة كبيرة جداً.');
+                }
+            } else {
+                alert('يرجى اختيار صورة أولاً');
+            }
+        }
+        
+        function resetAllImages() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع الصور؟')) {
+                const imageKeys = [
+                    'siteLogo', 'siteImage_heroBg', 'siteImage_whyChooseUs', 'siteImage_aboutUs',
+                    'siteImage_help', 'siteImage_cleaningService', 'siteImage_businessService',
+                    'siteImage_domesticService', 'siteImage_blogHeroBg', 'siteImage_featuredArticle',
+                    'siteImage_cleaningTips', 'siteImage_businessGuide', 'siteImage_domesticCare',
+                    'siteImage_homeSafety', 'siteImage_ecoCleaning', 'siteImage_legalServices',
+                    'siteImage_housekeeper', 'siteImage_cook', 'siteImage_driver',
+                    'siteImage_nanny', 'siteImage_nurse', 'siteImage_cleaner'
+                ];
+                
+                imageKeys.forEach(key => {
+                    localStorage.removeItem(key);
+                });
+                
+                alert('تم إعادة تعيين جميع الصور!');
+                location.reload();
+            }
+        }
+        
+        // Load saved images
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageMap = {
+                'logoImg': 'siteLogo',
+                'heroImg': 'siteImage_heroBg',
+                'whyImg': 'siteImage_whyChooseUs',
+                'aboutImg': 'siteImage_aboutUs',
+                'helpImg': 'siteImage_help',
+                'cleaningServiceImg': 'siteImage_cleaningService',
+                'businessServiceImg': 'siteImage_businessService',
+                'domesticServiceImg': 'siteImage_domesticService',
+                'blogHeroImg': 'siteImage_blogHeroBg',
+                'featuredArticleImg': 'siteImage_featuredArticle',
+                'cleaningTipsImg': 'siteImage_cleaningTips',
+                'businessGuideImg': 'siteImage_businessGuide',
+                'domesticCareImg': 'siteImage_domesticCare',
+                'homeSafetyImg': 'siteImage_homeSafety',
+                'ecoCleaningImg': 'siteImage_ecoCleaning',
+                'legalServicesImg': 'siteImage_legalServices',
+                'housekeeperImg': 'siteImage_housekeeper',
+                'cookImg': 'siteImage_cook',
+                'driverImg': 'siteImage_driver',
+                'nannyImg': 'siteImage_nanny',
+                'nurseImg': 'siteImage_nurse',
+                'cleanerImg': 'siteImage_cleaner'
+            };
+            
+            Object.keys(imageMap).forEach(imgId => {
+                const saved = localStorage.getItem(imageMap[imgId]);
+                if (saved) {
+                    document.getElementById(imgId).src = saved;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

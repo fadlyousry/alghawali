@@ -1,0 +1,48 @@
+:root {
+  --primary: #133468;
+  --primary-dark: #1e3d72;
+  --primary-light: #4a7bce;
+  --secondary: #f8b500;
+  --dark: #2d3748;
+  --light: #f7fafc;
+  --gray: #a0aec0;
+  --border: #e2e8f0;
+  --success: #48bb78;
+  --warning: #ed8936;
+  --danger: #f56565;
+}
+
+/* Apply Tajawal font for Arabic text */
+* {
+  font-family: 'Tajawal', sans-serif;
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.motion-safe\:animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}

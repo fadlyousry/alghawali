@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>لوحة تحكم الوظائف - الغوالي</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="../js/jobs-text-control.js" defer></script>
+
+    <style>
+      :root {
+        --primary: #2c5aa0;
+        --primary-dark: #1e3d72;
+        --primary-light: #4a7bce;
+        --secondary: #f8b500;
+        --dark: #2d3748;
+        --light: #f7fafc;
+        --gray: #a0aec0;
+        --border: #e2e8f0;
+        --success: #48bb78;
+        --warning: #ed8936;
+        --danger: #f56565;
+        --gradient: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --radius: 12px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--dark);
+        direction: rtl;
+        min-height: 100vh;
+      }
+
+      .image-preview-container {
+        position: relative;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f8fafc;
+        border: 1px dashed var(--border);
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .image-preview {
+        max-width: 100%;
+        max-height: 200px;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Header Styles */
+      .control-header {
+        background: var(--gradient);
+        border-radius: var(--radius);
+        padding: 25px 30px;
+        color: white;
+        margin-bottom: 25px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .control-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+      }
+
+      .control-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .control-header p {
+        font-size: 16px;
+        opacity: 0.9;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Navigation Tabs */
+      .nav-tabs-container {
+        background: white;
+        border-radius: var(--radius);
+        padding: 10px;
+        margin-bottom: 25px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-tabs {
+        border: none;
+        gap: 5px;
+      }
+
+      .nav-tabs .nav-link {
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-weight: 600;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .nav-tabs .nav-link:hover {
+        background: rgba(44, 90, 160, 0.05);
+        color: var(--primary);
+      }
+
+      .nav-tabs .nav-link.active {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+      }
+
+      .nav-tabs .nav-link i {
+        margin-left: 8px;
+      }
+
+      /* Tab Content */
+      .tab-content {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .tab-pane {
+        padding: 25px;
+      }
+
+      /* Section Styles */
+      .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--border);
+        display: flex;
+        align-items: center;
+      }
+
+      .section-title i {
+        margin-left: 10px;
+        color: var(--primary);
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 16px;
+      }
+
+      .form-control,
+      .form-select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s;
+        background: #f8fafc;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        background: white;
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .form-text {
+        font-size: 14px;
+        color: var(--gray);
+        margin-top: 5px;
+      }
+
+      /* Button Styles */
+      .btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn i {
+        margin-left: 8px;
+      }
+
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(44, 90, 160, 0.4);
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, var(--success), #38a169);
+        color: white;
+        box-shadow: 0 4px 10px rgba(72, 187, 120, 0.3);
+      }
+
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(72, 187, 120, 0.4);
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, var(--danger), #e53e3e);
+        color: white;
+        box-shadow: 0 4px 10px rgba(245, 101, 101, 0.3);
+      }
+
+      .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(245, 101, 101, 0.4);
+      }
+
+      .btn-outline-primary {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: transparent;
+      }
+
+      .btn-outline-primary:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-lg {
+        padding: 15px 30px;
+        font-size: 18px;
+      }
+
+      /* Jobs List Styles */
+      .job-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+      }
+
+      .job-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+      }
+
+      .job-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .job-meta {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .job-meta-item {
+        display: flex;
+        align-items: center;
+        color: var(--gray);
+        font-size: 14px;
+      }
+
+      .job-meta-item i {
+        margin-left: 5px;
+        color: var(--primary);
+      }
+
+      .job-description {
+        color: var(--dark);
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      .job-actions {
+        display: flex;
+        gap: 10px;
+      }
+
+      .job-badge {
+        background: rgba(44, 90, 160, 0.1);
+        color: var(--primary);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .department-badge {
+        background: rgba(248, 181, 0, 0.1);
+        color: #b45309;
+      }
+
+      /* Filter Section */
+      .filter-section {
+        background: #f8fafc;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+      }
+
+      .form-check {
+        display: flex;
+        align-items: center;
+        margin: 0;
+      }
+
+      .form-check-input {
+        margin-left: 10px;
+      }
+
+      .form-check-label {
+        font-weight: 600;
+        color: var(--dark);
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--gray);
+      }
+
+      .empty-state i {
+        font-size: 60px;
+        margin-bottom: 15px;
+        color: var(--border);
+      }
+
+      .empty-state h4 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .control-container {
+          padding: 15px;
+        }
+
+        .job-header {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .job-meta {
+          flex-wrap: wrap;
+        }
+
+        .job-actions {
+          flex-wrap: wrap;
+        }
+
+        .btn {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+
+        .nav-tabs .nav-link {
+          padding: 10px 15px;
+          font-size: 14px;
+        }
+      }
+
+      /* Animation for tabs */
+      .tab-pane.fade {
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-dark);
+      }
+
+      /* إضافة إلى ملف CSS */
+      .status-indicator .badge {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #6c757d;
+      }
+
+      .empty-state i {
+        font-size: 48px;
+        margin-bottom: 16px;
+        color: #dee2e6;
+      }
+
+      .details-preview {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+      }
+
+      .details-section {
+        margin-bottom: 20px;
+      }
+
+      .details-section h5 {
+        color: #002b5b;
+        border-bottom: 2px solid #c5a14e;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .status-indicator {
+    margin-top: 8px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #dee2e6;
+}
+
+.alert {
+    margin-bottom: 20px;
+}
+    </style>
+  </head>
+
+  <body>
+    <div class="control-container">
+      <!-- Header -->
+      <div class="control-header">
+        <h1><i class="fas fa-briefcase"></i> لوحة تحكم الوظائف</h1>
+        <p>إدارة شاملة لصفحة الوظائف والنصوص</p>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs-container">
+        <ul class="nav nav-tabs" id="controlTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              data-bs-target="#texts"
+              data-bs-toggle="tab"
+              id="texts-tab"
+              type="button"
+            >
+              <i class="fas fa-text-width"></i> النصوص الأساسية
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-target="#jobs"
+              data-bs-toggle="tab"
+              id="jobs-tab"
+              type="button"
+            >
+              <i class="fas fa-plus-circle"></i> إضافة وظيفة
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-target="#jobDetails"
+              data-bs-toggle="tab"
+              id="jobDetails-tab"
+              type="button"
+            >
+              <i class="fas fa-info-circle"></i> تفاصيل الوظائف
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              data-bs-target="#manage"
+              data-bs-toggle="tab"
+              id="manage-tab"
+              type="button"
+            >
+              <i class="fas fa-list"></i> إدارة الوظائف
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content" id="controlTabsContent">
+        <!-- النصوص الأساسية -->
+        <div class="tab-pane fade show active" id="texts" role="tabpanel">
+          <div class="control-card mb-4">
+            <h3 class="section-title">
+              <i class="fas fa-image"></i>صورة خلفية الصفحة
+            </h3>
+
+            <div class="image-preview-container">
+              <img
+                class="image-preview"
+                id="jobHeroBgImg"
+                src="../../assets/images/defualt.png"
+                alt="خلفية الصفحة"
+              />
+            </div>
+            <div class="file-input-wrapper">
+              <input
+                type="file"
+                id="jobHeroBgFile"
+                accept="image/*"
+                onchange="previewImg('jobHeroBg')"
+              />
+            </div>
+            <button class="btn btn-success" onclick="saveImg('jobHeroBg')">
+              <i class="fas fa-save"></i> حفظ صورة الخلفية
+            </button>
+          </div>
+          <h3 class="section-title">
+            <i class="fas fa-edit"></i> تعديل النصوص الأساسية
+          </h3>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">عنوان الصفحة الرئيسي</label>
+                <input
+                  class="form-control"
+                  id="jopheroTitle"
+                  type="text"
+                  value="انضم إلى فريق الغوالي"
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">النص التوضيحي</label>
+                <input
+                  class="form-control"
+                  id="jopheroSubtitle"
+                  type="text"
+                  value="نبحث عن المواهب المميزة للانضمام إلى فريقنا المتنامي"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">عنوان قسم "لماذا تعمل معنا"</label>
+                <input
+                  class="form-control"
+                  id="whyWorkTitle"
+                  type="text"
+                  value="لماذا تعمل مع الغوالي؟"
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">وصف قسم "لماذا تعمل معنا"</label>
+                <input
+                  class="form-control"
+                  id="whyWorkDesc"
+                  type="text"
+                  value="نوفر بيئة عمل محفزة ومكافآت مجزية لجميع أعضاء الفريق"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">عنوان "الوظائف المتاحة"</label>
+                <input
+                  class="form-control"
+                  id="availableJobsTitle"
+                  type="text"
+                  value="الوظائف المتاحة"
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">نص زر "تصفح الوظائف"</label>
+                <input
+                  class="form-control"
+                  id="browseJobsBtn"
+                  type="text"
+                  value="تصفح الوظائف"
+                />
+              </div>
+            </div>
+          </div>
+
+          <h4 class="section-title">
+            <i class="fas fa-star"></i> المزايا الأربع
+          </h4>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">المزية الأولى - العنوان</label>
+                <input
+                  class="form-control"
+                  id="benefit1Title"
+                  type="text"
+                  value="راتب تنافسي"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">المزية الأولى - الوصف</label>
+                <input
+                  class="form-control"
+                  id="benefit1Desc"
+                  type="text"
+                  value="نقدم رواتب تنافسية مع مكافآت الأداء"
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">المزية الثانية - العنوان</label>
+                <input
+                  class="form-control"
+                  id="benefit2Title"
+                  type="text"
+                  value="تطوير مهني"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">المزية الثانية - الوصف</label>
+                <input
+                  class="form-control"
+                  id="benefit2Desc"
+                  type="text"
+                  value="برامج تدريب وتطوير مستمرة"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">المزية الثالثة - العنوان</label>
+                <input
+                  class="form-control"
+                  id="benefit3Title"
+                  type="text"
+                  value="تأمين صحي"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">المزية الثالثة - الوصف</label>
+                <input
+                  class="form-control"
+                  id="benefit3Desc"
+                  type="text"
+                  value="تأمين صحي شامل لك ولعائلتك"
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">المزية الرابعة - العنوان</label>
+                <input
+                  class="form-control"
+                  id="benefit4Title"
+                  type="text"
+                  value="فريق متميز"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">المزية الرابعة - الوصف</label>
+                <input
+                  class="form-control"
+                  id="benefit4Desc"
+                  type="text"
+                  value="بيئة عمل إيجابية وفريق داعم"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button class="btn btn-success btn-lg" onclick="saveTexts()">
+              <i class="fas fa-save"></i> حفظ جميع النصوص
+            </button>
+          </div>
+        </div>
+
+        <!-- إضافة وظيفة -->
+        <div class="tab-pane fade" id="jobs" role="tabpanel">
+          <h3 class="section-title">
+            <i class="fas fa-plus-circle"></i> إضافة وظيفة جديدة
+          </h3>
+
+          <form id="newJobForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">اسم الوظيفة *</label>
+                  <input
+                    class="form-control"
+                    id="jobTitle"
+                    required
+                    type="text"
+                  />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">القسم *</label>
+                  <select class="form-select" id="jobDepartment" required>
+                    <option value="">اختر القسم</option>
+                    <option value="domestic">العمالة المساعدة</option>
+                    <option value="business">رجال الأعمال</option>
+                    <option value="cleaning">التنظيف</option>
+                    <option value="admin">الإدارة</option>
+                    <option value="sales">المبيعات</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">نوع الوظيفة</label>
+                  <select class="form-select" id="jobType">
+                    <option value="دوام كامل">دوام كامل</option>
+                    <option value="دوام جزئي">دوام جزئي</option>
+                    <option value="مؤقت">مؤقت</option>
+                    <option value="تدريب">تدريب</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">الموقع</label>
+                  <select class="form-select" id="jobLocation">
+                    <option value="دبي">دبي</option>
+                    <option value="أبوظبي">أبوظبي</option>
+                    <option value="الشارقة">الشارقة</option>
+                    <option value="عجمان">عجمان</option>
+                    <option value="رأس الخيمة">رأس الخيمة</option>
+                    <option value="الفجيرة">الفجيرة</option>
+                    <option value="أم القيوين">أم القيوين</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label class="form-label">الراتب</label>
+                  <input
+                    class="form-control"
+                    id="jobSalary"
+                    placeholder="مثال: 3000-5000 درهم"
+                    type="text"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">وصف الوظيفة *</label>
+              <textarea
+                class="form-control"
+                id="jobDescription"
+                placeholder="اكتب وصفاً مفصلاً للوظيفة..."
+                required
+                rows="4"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">المتطلبات</label>
+              <textarea
+                class="form-control"
+                id="jobRequirements"
+                placeholder="اكتب متطلبات الوظيفة، كل متطلب في سطر منفصل..."
+                rows="4"
+              ></textarea>
+              <small class="form-text">اكتب كل متطلب في سطر منفصل</small>
+            </div>
+
+            <div class="text-center">
+              <button
+                class="btn btn-primary btn-lg"
+                onclick="addNewJob()"
+                type="button"
+              >
+                <i class="fas fa-plus"></i> إضافة الوظيفة
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- تفاصيل الوظائف -->
+        <div class="tab-pane fade" id="jobDetails" role="tabpanel">
+          <h3 class="section-title">
+            <i class="fas fa-info-circle"></i> إدارة التفاصيل الإضافية للوظائف
+          </h3>
+
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            هنا يمكنك إضافة تفاصيل إضافية للوظائف مثل المسؤوليات، المزايا، بيئة العمل، وغيرها
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">اختر الوظيفة *</label>
+                <select
+                  class="form-select"
+                  id="selectedJob"
+                  onchange="loadJobDetails()"
+                  required
+                >
+                  <option value="">اختر الوظيفة</option>
+                  <!-- سيتم تعبئة الخيارات من JavaScript -->
+                </select>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label class="form-label">حالة التفاصيل</label>
+                <div id="detailsStatus" class="status-indicator">
+                  <span class="badge bg-secondary">لم يتم اختيار وظيفة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="jobDetailsForm" style="display: none">
+            <div class="form-group">
+              <label class="form-label">المسؤوليات</label>
+              <textarea
+                class="form-control"
+                id="jobResponsibilities"
+                placeholder="اكتب مسؤوليات الوظيفة، كل مسؤولية في سطر منفصل..."
+                rows="4"
+              ></textarea>
+              <small class="form-text">اكتب كل مسؤولية في سطر منفصل</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">المزايا</label>
+              <textarea
+                class="form-control"
+                id="jobBenefits"
+                placeholder="اكتب مزايا الوظيفة، كل ميزة في سطر منفصل..."
+                rows="4"
+              ></textarea>
+              <small class="form-text">اكتب كل ميزة في سطر منفصل</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">خطوات التقديم</label>
+              <textarea
+                class="form-control"
+                id="jobApplicationProcess"
+                placeholder="اكتب خطوات التقديم للوظيفة..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">بيئة العمل</label>
+              <textarea
+                class="form-control"
+                id="jobWorkEnvironment"
+                placeholder="صف بيئة العمل والجو العام..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">مسار التطور الوظيفي</label>
+              <textarea
+                class="form-control"
+                id="jobCareerGrowth"
+                placeholder="صف مسار التطور والترقي في الوظيفة..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ثقافة الشركة</label>
+              <textarea
+                class="form-control"
+                id="jobCompanyCulture"
+                placeholder="صف ثقافة الشركة وقيمها..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="text-center mt-4">
+              <button
+                class="btn btn-success btn-lg"
+                onclick="saveJobDetails()"
+              >
+                <i class="fas fa-save"></i> حفظ التفاصيل
+              </button>
+              <button
+                class="btn btn-outline-secondary btn-lg"
+                onclick="resetJobDetailsForm()"
+              >
+                <i class="fas fa-undo"></i> إعادة تعيين
+              </button>
+            </div>
+          </div>
+
+          <div id="noJobsMessage" class="empty-state" style="display: none">
+            <i class="fas fa-briefcase"></i>
+            <h4>لا توجد وظائف متاحة</h4>
+            <p>قم بإضافة وظائف أولاً من تبويب "إضافة وظيفة"</p>
+          </div>
+        </div>
+
+        <!-- إدارة الوظائف -->
+        <div class="tab-pane fade" id="manage" role="tabpanel">
+          <h3 class="section-title">
+            <i class="fas fa-list"></i> إدارة الوظائف الحالية
+          </h3>
+
+          <div class="filter-section">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label class="form-label">تصفية حسب القسم</label>
+                  <select
+                    class="form-select"
+                    id="filterDepartment"
+                    onchange="filterJobs()"
+                  >
+                    <option value="">جميع الأقسام</option>
+                    <option value="domestic">العمالة المساعدة</option>
+                    <option value="business">رجال الأعمال</option>
+                    <option value="cleaning">التنظيف</option>
+                    <option value="admin">الإدارة</option>
+                    <option value="sales">المبيعات</option>
+                    <option value="default">الوظائف الأساسية</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    id="showDefaultJobs"
+                    onchange="toggleDefaultJobs()"
+                    type="checkbox"
+                  />
+                  <label class="form-check-label" for="showDefaultJobs">
+                    عرض الوظائف الأساسية للتعديل
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="jobsList">
+            <!-- سيتم تحميل الوظائف هنا -->
+            <div class="empty-state">
+              <i class="fas fa-briefcase"></i>
+              <h4>لا توجد وظائف حالياً</h4>
+              <p>قم بإضافة وظائف جديدة لعرضها هنا</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  </body>
+</html>

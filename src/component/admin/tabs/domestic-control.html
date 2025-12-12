@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>لوحة تحكم العمالة المساعدة - الغوالي</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2c5aa0;
+        --primary-dark: #1e3d72;
+        --primary-light: #4a7bce;
+        --secondary: #f8b500;
+        --dark: #2d3748;
+        --light: #f7fafc;
+        --gray: #a0aec0;
+        --border: #e2e8f0;
+        --success: #48bb78;
+        --warning: #ed8936;
+        --danger: #f56565;
+        --gradient: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --radius: 12px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--dark);
+        direction: rtl;
+        min-height: 100vh;
+      }
+
+      /* Header Styles */
+      .dashboard-header {
+        background: var(--gradient);
+        border-radius: var(--radius);
+        padding: 25px 30px;
+        color: white;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .dashboard-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+      }
+
+      .header-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .page-subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+      }
+
+      /* Navigation Tabs */
+      .nav-tabs-container {
+        background: white;
+        border-radius: var(--radius);
+        padding: 10px;
+        margin-bottom: 25px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-tabs {
+        border: none;
+        gap: 5px;
+      }
+
+      .nav-tabs .nav-link {
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-weight: 600;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .nav-tabs .nav-link:hover {
+        background: rgba(44, 90, 160, 0.05);
+        color: var(--primary);
+      }
+
+      .nav-tabs .nav-link.active {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+      }
+
+      .nav-tabs .nav-link i {
+        margin-left: 8px;
+      }
+
+      /* Tab Content */
+      .tab-content {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .tab-pane {
+        padding: 0;
+      }
+
+      /* Section Styles */
+      .section-header {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: var(--gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 22px;
+        margin-left: 15px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .section-content {
+        padding: 25px;
+      }
+
+      /* Control Items */
+      .control-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .control-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+        height: 100%;
+      }
+
+      .control-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .control-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .control-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(44, 90, 160, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 18px;
+        margin-left: 12px;
+      }
+
+      .control-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .image-preview-container {
+        position: relative;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f8fafc;
+        border: 1px dashed var(--border);
+        min-height: 100px;
+        max-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .image-preview {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .file-input-wrapper {
+        position: relative;
+        margin-bottom: 15px;
+      }
+
+      .file-input-wrapper input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+      }
+
+      /* Package Styles */
+      .package-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+      }
+
+      .package-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .package-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .package-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 0;
+      }
+
+      .package-price {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      .package-period {
+        font-size: 16px;
+        color: var(--gray);
+      }
+
+      .package-service {
+        background: rgba(44, 90, 160, 0.1);
+        color: var(--primary);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-block;
+        margin-bottom: 15px;
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 16px;
+      }
+
+      .form-control,
+      .form-select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s;
+        background: #f8fafc;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        background: white;
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* Button Styles */
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn i {
+        margin-left: 8px;
+      }
+
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(44, 90, 160, 0.4);
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, var(--success), #38a169);
+        color: white;
+        box-shadow: 0 4px 10px rgba(72, 187, 120, 0.3);
+      }
+
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(72, 187, 120, 0.4);
+      }
+
+      .btn-outline-primary {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: transparent;
+      }
+
+      .btn-outline-primary:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-lg {
+        padding: 15px 30px;
+        font-size: 18px;
+      }
+
+      /* Footer Actions */
+      .footer-actions {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 30px;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .control-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-actions {
+          flex-direction: column;
+        }
+
+        .dashboard-header {
+          padding: 20px;
+        }
+
+        .package-header {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+      }
+
+      /* Animation for tabs */
+      .tab-pane.fade {
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-dark);
+      }
+
+      .action-btn {
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Header -->
+
+      <div class="dashboard-header">
+        <div
+          class="header-content d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <h1 class="page-title">
+              <i class="fas fa-home"></i> لوحة تحكم العمالة المساعدة
+            </h1>
+            <p class="page-subtitle">
+              إدارة شاملة لخدمات العمالة المنزلية والمساعدين
+            </p>
+          </div>
+          <a
+            class="action-btn btn-primary"
+            target="_blank"
+            href="../../domestic-services.html"
+          >
+            <i class="fas fa-eye"></i> عرض الموقع
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs-container">
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item">
+            <button
+              class="nav-link active"
+              data-bs-target="#images-tab"
+              data-bs-toggle="tab"
+            >
+              <i class="fas fa-images"></i> الصور
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-target="#packages-tab"
+              data-bs-toggle="tab"
+            >
+              <i class="fas fa-box"></i> الباقات
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-target="#texts-tab"
+              data-bs-toggle="tab"
+            >
+              <i class="fas fa-edit"></i> النصوص
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Images Tab -->
+        <div class="tab-pane fade show active" id="images-tab">
+          <!-- Hero Background Image -->
+          <div class="control-card mb-4">
+            <div class="control-header">
+              <div class="control-icon">
+                <i class="fas fa-image"></i>
+              </div>
+              <h3 class="control-title">صورة خلفية الصفحة</h3>
+            </div>
+            <div class="image-preview-container">
+              <img
+                class="image-preview"
+                id="heroBgImg"
+                src="assets/images/domestic-hero-bg.jpg"
+                alt="خلفية الصفحة"
+              />
+            </div>
+            <div class="file-input-wrapper">
+              <input
+                type="file"
+                id="heroBgFile"
+                accept="image/*"
+                onchange="previewImg('heroBg')"
+              />
+            </div>
+            <button class="btn btn-success" onclick="saveImg('heroBg')">
+              <i class="fas fa-save"></i> حفظ صورة الخلفية
+            </button>
+          </div>
+
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-images"></i>
+            </div>
+            <h2 class="section-title">صور العمالة المساعدة</h2>
+          </div>
+
+          <div class="section-content">
+            <div class="control-grid">
+              <!-- Housekeeper -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-user-tie"></i>
+                  </div>
+                  <h3 class="control-title">مدبرة منزل</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="housekeeperImg"
+                    src="../../assets/images/defualt.png"
+                    alt="مدبرة منزل"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="housekeeperFile"
+                    accept="image/*"
+                    onchange="previewImg('housekeeper')"
+                  />
+                </div>
+                <button
+                  class="btn btn-success"
+                  onclick="saveImg('housekeeper')"
+                >
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Cook -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-utensils"></i>
+                  </div>
+                  <h3 class="control-title">طباخة</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="cookImg"
+                    src="../../assets/images/defualt.png"
+                    alt="طباخة"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="cookFile"
+                    accept="image/*"
+                    onchange="previewImg('cook')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('cook')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Driver -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-car"></i>
+                  </div>
+                  <h3 class="control-title">سائقة</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="driverImg"
+                    src="../../assets/images/defualt.png"
+                    alt="سائقة"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="driverFile"
+                    accept="image/*"
+                    onchange="previewImg('driver')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('driver')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Nanny -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-baby"></i>
+                  </div>
+                  <h3 class="control-title">مربية أطفال</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="nannyImg"
+                    src="../../assets/images/defualt.png"
+                    alt="مربية أطفال"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="nannyFile"
+                    accept="image/*"
+                    onchange="previewImg('nanny')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('nanny')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Nurse -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-user-nurse"></i>
+                  </div>
+                  <h3 class="control-title">ممرضة منزلية</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="nurseImg"
+                    src="../../assets/images/defualt.png"
+                    alt="ممرضة منزلية"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="nurseFile"
+                    accept="image/*"
+                    onchange="previewImg('nurse')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('nurse')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Cleaner -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-broom"></i>
+                  </div>
+                  <h3 class="control-title">عاملة تنظيف</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="cleanerImg"
+                    src="../../assets/images/defualt.png"
+                    alt="عاملة تنظيف"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="cleanerFile"
+                    accept="image/*"
+                    onchange="previewImg('cleaner')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('cleaner')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Packages Tab -->
+        <div class="tab-pane fade" id="packages-tab">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-box"></i>
+            </div>
+            <h2 class="section-title">إدارة الباقات</h2>
+          </div>
+          <div class="section-content">
+            <!-- Package 1: Basic -->
+            <div class="package-card">
+              <div class="package-header">
+                <h3 class="package-title">الباقة الأساسية</h3>
+                <div>
+                  <span class="package-price">1,500</span>
+                  <span class="package-period">/شهرياً</span>
+                </div>
+              </div>
+              <div class="package-service">مدبرة منزل بدوام جزئي</div>
+
+              <!-- إزالة <form> واستبدالها بـ <div> -->
+              <div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">اسم الباقة</label>
+                      <input
+                        class="form-control"
+                        id="package1Name"
+                        value="الباقة الأساسية"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">السعر</label>
+                      <input
+                        class="form-control"
+                        id="package1Price"
+                        value="1,500"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">المدة</label>
+                      <input
+                        class="form-control"
+                        id="package1Period"
+                        value="/شهرياً"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">نوع الخدمة</label>
+                      <input
+                        class="form-control"
+                        id="package1Service"
+                        value="مدبرة منزل بدوام جزئي"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label class="form-label"
+                        >المميزات (كل ميزة في سطر)</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="package1Features"
+                        rows="5"
+                      >
+4 ساعات يومياً
+6 أيام في الأسبوع
+تنظيف أساسي
+ترتيب الغرف</textarea
+                      >
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  onclick="savePackage(1)"
+                >
+                  <i class="fas fa-save"></i> حفظ الباقة
+                </button>
+              </div>
+            </div>
+
+            <!-- Package 2: Standard -->
+            <div class="package-card">
+              <div class="package-header">
+                <h3 class="package-title">الباقة المتوسطة</h3>
+                <div>
+                  <span class="package-price">2,500</span>
+                  <span class="package-period">/شهرياً</span>
+                </div>
+              </div>
+              <div class="package-service">مدبرة منزل بدوام كامل</div>
+
+              <div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">اسم الباقة</label>
+                      <input
+                        class="form-control"
+                        id="package2Name"
+                        value="الباقة المتوسطة"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">السعر</label>
+                      <input
+                        class="form-control"
+                        id="package2Price"
+                        value="2,500"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">المدة</label>
+                      <input
+                        class="form-control"
+                        id="package2Period"
+                        value="/شهرياً"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">نوع الخدمة</label>
+                      <input
+                        class="form-control"
+                        id="package2Service"
+                        value="مدبرة منزل بدوام كامل"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label class="form-label"
+                        >المميزات (كل ميزة في سطر)</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="package2Features"
+                        rows="6"
+                      >
+8 ساعات يومياً
+6 أيام في الأسبوع
+تنظيف شامل
+إعداد وجبات بسيطة
+العناية بالملابس</textarea
+                      >
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  onclick="savePackage(2)"
+                >
+                  <i class="fas fa-save"></i> حفظ الباقة
+                </button>
+              </div>
+            </div>
+
+            <!-- Package 3: Premium -->
+            <div class="package-card">
+              <div class="package-header">
+                <h3 class="package-title">الباقة المميزة</h3>
+                <div>
+                  <span class="package-price">3,500</span>
+                  <span class="package-period">/شهرياً</span>
+                </div>
+              </div>
+              <div class="package-service">مدبرة منزل + طباخة</div>
+
+              <div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">اسم الباقة</label>
+                      <input
+                        class="form-control"
+                        id="package3Name"
+                        value="الباقة المميزة"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">السعر</label>
+                      <input
+                        class="form-control"
+                        id="package3Price"
+                        value="3,500"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">المدة</label>
+                      <input
+                        class="form-control"
+                        id="package3Period"
+                        value="/شهرياً"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">نوع الخدمة</label>
+                      <input
+                        class="form-control"
+                        id="package3Service"
+                        value="مدبرة منزل + طباخة"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label class="form-label"
+                        >المميزات (كل ميزة في سطر)</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="package3Features"
+                        rows="7"
+                      >
+خدمة 24/7
+7 أيام في الأسبوع
+تنظيف متقدم
+طبخ احترافي
+العناية بالأطفال
+خدمات إضافية</textarea
+                      >
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  onclick="savePackage(3)"
+                >
+                  <i class="fas fa-save"></i> حفظ الباقة
+                </button>
+              </div>
+            </div>
+
+            <!-- Package 4: VIP -->
+            <div class="package-card">
+              <div class="package-header">
+                <h3 class="package-title">باقة VIP</h3>
+                <div>
+                  <span class="package-price">5,000</span>
+                  <span class="package-period">/شهرياً</span>
+                </div>
+              </div>
+              <div class="package-service">فريق متكامل</div>
+
+              <div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">اسم الباقة</label>
+                      <input
+                        class="form-control"
+                        id="package4Name"
+                        value="باقة VIP"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">السعر</label>
+                      <input
+                        class="form-control"
+                        id="package4Price"
+                        value="5,000"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">المدة</label>
+                      <input
+                        class="form-control"
+                        id="package4Period"
+                        value="/شهرياً"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label">نوع الخدمة</label>
+                      <input
+                        class="form-control"
+                        id="package4Service"
+                        value="فريق متكامل"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group">
+                      <label class="form-label"
+                        >المميزات (كل ميزة في سطر)</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="package4Features"
+                        rows="8"
+                      >
+مدبرة + طباخة + سائقة
+خدمة 24/7
+مربية أطفال
+خدمات حصرية
+متابعة مستمرة
+ضمان الاستبدال
+خدمة عملاء مخصصة</textarea
+                      >
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  onclick="savePackage(4)"
+                >
+                  <i class="fas fa-save"></i> حفظ الباقة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texts Tab -->
+        <div class="tab-pane fade" id="texts-tab">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-edit"></i>
+            </div>
+            <h2 class="section-title">إدارة النصوص</h2>
+          </div>
+          <div class="section-content">
+            <!-- Hero Section Texts -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <h3 class="control-title">نصوص القسم الرئيسي</h3>
+              </div>
+              <div class="form-group">
+                <label class="form-label">العنوان الرئيسي</label>
+                <textarea class="form-control" id="domesticHeroTitle" rows="2">
+شريكك الموثوق في مجال العمالة المنزلية في كل أنحاء الإمارات والخليج</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">العنوان الفرعي</label>
+                <textarea
+                  class="form-control"
+                  id="domesticHeroSubtitle"
+                  rows="2"
+                >
+نوفر لك أفضل العمالة المنزلية المدربة والمؤهلة</textarea
+                >
+              </div>
+              <button class="btn btn-success" onclick="saveTexts('hero')">
+                <i class="fas fa-save"></i> حفظ نصوص القسم الرئيسي
+              </button>
+            </div>
+
+            <!-- Services Intro Texts -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-concierge-bell"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم الخدمات</h3>
+              </div>
+              <div class="form-group">
+                <label class="form-label">عنوان قسم الخدمات</label>
+                <textarea class="form-control" id="servicesIntroTitle" rows="2">
+كل ما تحتاجه في بيتك من خدمات العمالة المساعدة</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">وصف قسم الخدمات</label>
+                <textarea class="form-control" id="servicesIntroText" rows="2">
+نوفر لك أفضل العمالة المنزلية المدربة والمؤهلة من مختلف الجنسيات</textarea
+                >
+              </div>
+              <button class="btn btn-success" onclick="saveTexts('services')">
+                <i class="fas fa-save"></i> حفظ نصوص قسم الخدمات
+              </button>
+            </div>
+
+            <!-- Packages Section Texts -->
+            <div class="control-card">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-box"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم الباقات</h3>
+              </div>
+              <div class="form-group">
+                <label class="form-label">عنوان قسم الباقات</label>
+                <input
+                  class="form-control"
+                  id="packagesTitle"
+                  value="باقاتنا المميزة"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">وصف قسم الباقات</label>
+                <input
+                  class="form-control"
+                  id="packagesSubtitle"
+                  value="اختر الباقة التي تناسب احتياجاتك"
+                />
+              </div>
+              <button class="btn btn-success" onclick="saveTexts('packages')">
+                <i class="fas fa-save"></i> حفظ نصوص قسم الباقات
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="../js/domestic-control.js"></script>
+  </body>
+</html>

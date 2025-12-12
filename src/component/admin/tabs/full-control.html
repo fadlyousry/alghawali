@@ -1,0 +1,1333 @@
+<html dir="rtl" lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>لوحة التحكم الكاملة - الغوالي</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2c5aa0;
+        --primary-dark: #1e3d72;
+        --primary-light: #4a7bce;
+        --secondary: #f8b500;
+        --dark: #2d3748;
+        --light: #f7fafc;
+        --gray: #a0aec0;
+        --border: #e2e8f0;
+        --success: #48bb78;
+        --warning: #ed8936;
+        --danger: #f56565;
+        --gradient: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --radius: 12px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        color: var(--dark);
+        direction: rtl;
+        min-height: 100vh;
+      }
+
+  
+      /* Header Styles */
+      .dashboard-header {
+        background: var(--gradient);
+        border-radius: var(--radius);
+        padding: 15px 30px;
+        color: white;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .dashboard-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+        background-size: cover;
+      }
+
+      .header-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .page-subtitle {
+        font-size: 16px;
+        opacity: 0.9;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px 15px;
+        border-radius: 50px;
+        backdrop-filter: blur(10px);
+      }
+
+      .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: white;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px;
+        font-weight: bold;
+        font-size: 18px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Navigation Tabs */
+      .nav-tabs-container {
+        background: white;
+        border-radius: var(--radius);
+        padding: 10px;
+        margin-bottom: 25px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-tabs {
+        border: none;
+        gap: 5px;
+      }
+
+      .nav-tabs .nav-link {
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        color: var(--dark);
+        font-weight: 600;
+        transition: all 0.3s;
+        position: relative;
+      }
+
+      .nav-tabs .nav-link:hover {
+        background: rgba(44, 90, 160, 0.05);
+        color: var(--primary);
+      }
+
+      .nav-tabs .nav-link.active {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+      }
+
+      .nav-tabs .nav-link i {
+        margin-left: 8px;
+      }
+
+      /* Tab Content */
+      .tab-content {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .tab-pane {
+        padding: 0;
+      }
+
+      /* Section Styles */
+      .section-header {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: var(--gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 22px;
+        margin-left: 15px;
+      }
+
+      .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .section-content {
+        padding: 25px;
+      }
+
+      /* Control Items */
+      .control-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .control-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+        height: 100%;
+      }
+
+      .control-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .control-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .control-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(44, 90, 160, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 18px;
+        margin-left: 12px;
+      }
+
+      .control-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .image-preview-container {
+        position: relative;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f8fafc;
+        border: 1px dashed var(--border);
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .image-preview {
+        max-width: 100%;
+        max-height: 150px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .file-input-wrapper {
+        position: relative;
+        margin-bottom: 15px;
+      }
+
+      .file-input-wrapper input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .btn i {
+        margin-left: 8px;
+      }
+
+      .btn-primary {
+        background: var(--gradient);
+        color: white;
+        box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(44, 90, 160, 0.4);
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, var(--success), #38a169);
+        color: white;
+        box-shadow: 0 4px 10px rgba(72, 187, 120, 0.3);
+      }
+
+      .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(72, 187, 120, 0.4);
+      }
+
+      /* Text Controls */
+      .text-control-group {
+        margin-bottom: 25px;
+      }
+
+      .control-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 16px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s;
+        background: #f8fafc;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        background: white;
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* Service Controls */
+      .service-controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .service-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 25px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: all 0.3s;
+        border-top: 4px solid var(--primary);
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .service-icon {
+        font-size: 42px;
+        margin-bottom: 15px;
+        color: var(--primary);
+      }
+
+      .service-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .service-btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s;
+      }
+
+      /* Footer Actions */
+      .footer-actions {
+        background: white;
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 30px;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .action-btn {
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s;
+      }
+
+      .action-btn i {
+        margin-left: 8px;
+      }
+
+      .btn-outline-primary {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: transparent;
+      }
+
+      .btn-outline-primary:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-outline-secondary {
+        border: 2px solid var(--gray);
+        color: var(--gray);
+        background: transparent;
+      }
+
+      .btn-outline-secondary:hover {
+        background: var(--gray);
+        color: white;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .dashboard-container {
+          padding: 15px;
+        }
+
+        .control-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-controls {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-actions {
+          flex-direction: column;
+        }
+
+        .dashboard-header {
+          padding: 20px;
+        }
+
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .user-info {
+          margin-top: 15px;
+          justify-content: center;
+        }
+      }
+
+      /* Animation for tabs */
+      .tab-pane.fade {
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-dark);
+      }
+      .quick-action-btn {
+        background: var(--white);
+        border: 0px solid #0f0f0f;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        transition: var(--transition);
+        cursor: pointer;
+        background-color: #1e3d72;
+      }
+
+      .quick-action-btn:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- Header -->
+      <div class="dashboard-header">
+        <div
+          class="header-content d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <h1 class="page-title">لوحة التحكم الكاملة</h1>
+            <p class="page-subtitle">
+              إدارة محتوى موقع الغوالي بكل سهولة واحترافية
+            </p>
+          </div>
+          <a class="action-btn btn-primary" target="_blank" href="../../index.html">
+            <i class="fas fa-eye"></i> عرض الموقع
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="nav-tabs-container">
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item">
+            <button
+              class="nav-link active"
+              data-bs-target="#images-tab"
+              data-bs-toggle="tab"
+            >
+              <i class="fas fa-images"></i> إدارة الصور
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-target="#texts-tab"
+              data-bs-toggle="tab"
+            >
+              <i class="fas fa-edit"></i> إدارة النصوص
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              data-bs-target="#contact-tab"
+              data-bs-toggle="tab"
+            >
+              <i class="fas fa-phone"></i> معلومات التواصل
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Images Tab -->
+        <div class="tab-pane fade show active" id="images-tab">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-images"></i>
+            </div>
+            <h2 class="section-title">إدارة الصور</h2>
+          </div>
+          <div class="section-content">
+            <div class="control-grid">
+              <!-- Logo -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-camera"></i>
+                  </div>
+                  <h3 class="control-title">لوجو الموقع</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="logoImg"
+                    src="../../assets/images/defualt.png"
+                    alt="لوجو الموقع"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="logoFile"
+                    accept="image/*"
+                    onchange="previewImg('logo')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('logo')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Hero Background -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-image"></i>
+                  </div>
+                  <h3 class="control-title">خلفية الصفحة الرئيسية</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="heroImg"
+                    src="../../assets/images/defualt.png"
+                    alt="خلفية الصفحة الرئيسية"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="heroFile"
+                    accept="image/*"
+                    onchange="previewImg('hero')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('hero')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Why Choose Us -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <h3 class="control-title">صورة "لماذا تختار الغوالي"</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="whyImg"
+                    src="../../assets/images/defualt.png"
+                    alt="صورة لماذا تختار الغوالي"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="whyFile"
+                    accept="image/*"
+                    onchange="previewImg('why')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('why')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <!-- Service Images -->
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-broom"></i>
+                  </div>
+                  <h3 class="control-title">صورة خدمة التنظيف</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="cleaningServiceImg"
+                    src="../../assets/images/defualt.png"
+                    alt="صورة خدمة التنظيف"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="cleaningServiceFile"
+                    accept="image/*"
+                    onchange="previewImg('cleaningService')"
+                  />
+                </div>
+                <button
+                  class="btn btn-success"
+                  onclick="saveImg('cleaningService')"
+                >
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-briefcase"></i>
+                  </div>
+                  <h3 class="control-title">صورة خدمة رجال الأعمال</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="businessServiceImg"
+                    src="../../assets/images/defualt.png"
+                    alt="صورة خدمة رجال الأعمال"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="businessServiceFile"
+                    accept="image/*"
+                    onchange="previewImg('businessService')"
+                  />
+                </div>
+                <button
+                  class="btn btn-success"
+                  onclick="saveImg('businessService')"
+                >
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-home"></i>
+                  </div>
+                  <h3 class="control-title">صورة الخدمات المنزلية</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="domesticServiceImg"
+                    src="../../assets/images/defualt.png"
+                    alt="صورة الخدمات المنزلية"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="domesticServiceFile"
+                    accept="image/*"
+                    onchange="previewImg('domesticService')"
+                  />
+                </div>
+                <button
+                  class="btn btn-success"
+                  onclick="saveImg('domesticService')"
+                >
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-users"></i>
+                  </div>
+                  <h3 class="control-title">صورة "من نحن"</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="aboutUsImg"
+                    src="../../assets/images/defualt.png"
+                    alt="صورة من نحن"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="aboutUsFile"
+                    accept="image/*"
+                    onchange="previewImg('aboutUs')"
+                  />
+                </div>
+                <button class="btn btn-success" onclick="saveImg('aboutUs')">
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+
+              <div class="control-card">
+                <div class="control-header">
+                  <div class="control-icon">
+                    <i class="fas fa-question-circle"></i>
+                  </div>
+                  <h3 class="control-title">صورة "هل تحتاج مساعدة"</h3>
+                </div>
+                <div class="image-preview-container">
+                  <img
+                    class="image-preview"
+                    id="helpSectionImg"
+                    src="../../assets/images/defualt.png"
+                    alt="صورة هل تحتاج مساعدة"
+                  />
+                </div>
+                <div class="file-input-wrapper">
+                  <input
+                    type="file"
+                    id="helpSectionFile"
+                    accept="image/*"
+                    onchange="previewImg('helpSection')"
+                  />
+                </div>
+                <button
+                  class="btn btn-success"
+                  onclick="saveImg('helpSection')"
+                >
+                  <i class="fas fa-save"></i> حفظ الصورة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texts Tab -->
+        <div class="tab-pane fade" id="texts-tab">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-edit"></i>
+            </div>
+            <h2 class="section-title">إدارة النصوص</h2>
+          </div>
+          <div class="section-content">
+            <!-- Hero Section Texts -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <h3 class="control-title">نصوص القسم الرئيسي</h3>
+              </div>
+              <div class="text-control-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label class="control-label">العنوان الرئيسي</label>
+                    <textarea class="form-control" id="heroTitle">
+خدمتك مضمونة وموثوقة مع الغوالي</textarea
+                    >
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">العنوان الفرعي</label>
+                    <textarea class="form-control" id="heroSubtitle">
+شريكك الموثوق في الإمارات العربية المتحدة</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('hero')">
+                <i class="fas fa-save"></i> حفظ النصوص
+              </button>
+            </div>
+
+            <!-- Services Section -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-concierge-bell"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم الخدمات</h3>
+              </div>
+              <div class="text-control-group">
+                <label class="control-label">عنوان القسم</label>
+                <input
+                  class="form-control mb-3"
+                  id="servicesTitle"
+                  value="ما هي خدماتنا؟"
+                />
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <label class="control-label">خدمات العمالة المساعدة</label>
+                    <textarea
+                      class="form-control mb-2"
+                      id="servicesDomesticText"
+                    >
+نوفر لك أفضل العمالة المنزلية المدربة والموثوقة لخدمة منزلك</textarea
+                    >
+                  </div>
+                  <div class="col-md-4">
+                    <label class="control-label">خدمات رجال الأعمال</label>
+                    <textarea
+                      class="form-control mb-2"
+                      id="servicesBusinessText"
+                    >
+خدمات متكاملة لرجال الأعمال من طباعة ومعاملات حكومية</textarea
+                    >
+                  </div>
+                  <div class="col-md-4">
+                    <label class="control-label">خدمات التنظيف</label>
+                    <textarea
+                      class="form-control mb-2"
+                      id="servicesCleaningText"
+                    >
+خدمات تنظيف احترافية للمنازل والمكاتب والشركات</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('services')">
+                <i class="fas fa-save"></i> حفظ النصوص
+              </button>
+            </div>
+
+            <!-- Why Choose Us Section -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-star"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم "لماذا تختار الغوالي"</h3>
+              </div>
+              <div class="text-control-group">
+                <label class="control-label">عنوان القسم</label>
+                <input
+                  class="form-control mb-3"
+                  id="whyTitle"
+                  value="فوائد اختيار الغوالي"
+                />
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <label class="control-label">الميزة الأولى</label>
+                    <input
+                      class="form-control mb-2"
+                      id="whyBenefit1Title"
+                      value="خبرة وموثوقية"
+                    />
+                    <textarea class="form-control mb-2" id="whyBenefit1Text">
+سنوات من الخبرة في تقديم أفضل الخدمات</textarea
+                    >
+                  </div>
+                  <div class="col-md-4">
+                    <label class="control-label">الميزة الثانية</label>
+                    <input
+                      class="form-control mb-2"
+                      id="whyBenefit2Title"
+                      value="ضمان الجودة"
+                    />
+                    <textarea class="form-control mb-2" id="whyBenefit2Text">
+نضمن لك أعلى مستويات الجودة في جميع خدماتنا</textarea
+                    >
+                  </div>
+                  <div class="col-md-4">
+                    <label class="control-label">الميزة الثالثة</label>
+                    <input
+                      class="form-control mb-2"
+                      id="whyBenefit3Title"
+                      value="خدمة سريعة"
+                    />
+                    <textarea class="form-control mb-2" id="whyBenefit3Text">
+نلتزم بالمواعيد ونقدم خدمة سريعة وفعالة</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('why')">
+                <i class="fas fa-save"></i> حفظ النصوص
+              </button>
+            </div>
+
+            <!-- About Section -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم "من نحن"</h3>
+              </div>
+              <div class="text-control-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان القسم</label>
+                    <input
+                      class="form-control mb-2"
+                      id="aboutTitle"
+                      value="من نحن"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">النص التعريفي</label>
+                    <textarea class="form-control mb-2" id="aboutText">
+الغوالي هي شركة رائدة في مجال الخدمات المتكاملة في دولة الإمارات العربية المتحدة</textarea
+                    >
+                  </div>
+                </div>
+
+                <div class="row mt-3">
+                  <div class="col-md-4">
+                    <label class="control-label">رؤيتنا</label>
+                    <input
+                      class="form-control mb-2"
+                      id="aboutVisionTitle"
+                      value="رؤيتنا"
+                    />
+                    <textarea class="form-control mb-2" id="aboutVisionText">
+أن نكون الخيار الأول للعملاء في مجال الخدمات المتكاملة</textarea
+                    >
+                  </div>
+                  <div class="col-md-4">
+                    <label class="control-label">مهمتنا</label>
+                    <input
+                      class="form-control mb-2"
+                      id="aboutMissionTitle"
+                      value="مهمتنا"
+                    />
+                    <textarea class="form-control mb-2" id="aboutMissionText">
+تقديم خدمات عالية الجودة تلبي احتياجات عملائنا</textarea
+                    >
+                  </div>
+                  <div class="col-md-4">
+                    <label class="control-label">قيمنا</label>
+                    <input
+                      class="form-control mb-2"
+                      id="aboutValuesTitle"
+                      value="قيمنا"
+                    />
+                    <textarea class="form-control mb-2" id="aboutValuesText">
+الثقة، الجودة، والالتزام هي أساس تعاملنا</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('about')">
+                <i class="fas fa-save"></i> حفظ النصوص
+              </button>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-question-circle"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم "الأسئلة الشائعة"</h3>
+              </div>
+              <div class="text-control-group">
+                <label class="control-label">عنوان القسم</label>
+                <input
+                  class="form-control mb-3"
+                  id="faqTitle"
+                  value="الأسئلة الشائعة"
+                />
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <label class="control-label">السؤال الأول</label>
+                    <input
+                      class="form-control mb-2"
+                      id="faq1Question"
+                      value="ما هي الخدمات التي تقدمونها؟"
+                    />
+                    <textarea class="form-control mb-3" id="faq1Answer">
+نقدم خدمات العمالة المساعدة، خدمات التنظيف، خدمات رجال الأعمال والطباعة، والمعاملات الحكومية.</textarea
+                    >
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">السؤال الثاني</label>
+                    <input
+                      class="form-control mb-2"
+                      id="faq2Question"
+                      value="كيف يمكنني طلب الخدمة؟"
+                    />
+                    <textarea class="form-control mb-3" id="faq2Answer">
+يمكنك التواصل معنا عبر الهاتف أو واتساب أو من خلال نموذج التواصل في الموقع.</textarea
+                    >
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12">
+                    <label class="control-label">السؤال الثالث</label>
+                    <input
+                      class="form-control mb-2"
+                      id="faq3Question"
+                      value="هل تقدمون ضمان على الخدمات؟"
+                    />
+                    <textarea class="form-control mb-3" id="faq3Answer">
+نعم، نقدم ضمان على جميع خدماتنا ونلتزم بأعلى معايير الجودة.</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('faq')">
+                <i class="fas fa-save"></i> حفظ النصوص
+              </button>
+            </div>
+
+            <!-- Help Section -->
+            <div class="control-card mb-4">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3 class="control-title">نصوص قسم "هل تحتاج مساعدة"</h3>
+              </div>
+              <div class="text-control-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان القسم</label>
+                    <input
+                      class="form-control mb-2"
+                      id="helpTitle"
+                      value="هل تحتاج المزيد من المساعدة؟"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">نص القسم</label>
+                    <textarea class="form-control mb-2" id="helpText">
+فريقنا جاهز لمساعدتك في أي وقت. تواصل معنا الآن للحصول على استشارة مجانية.</textarea
+                    >
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('help')">
+                <i class="fas fa-save"></i> حفظ النصوص
+              </button>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="control-card">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-shoe-prints"></i>
+                </div>
+                <h3 class="control-title">نصوص الفوتر</h3>
+              </div>
+              <div class="text-control-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان الشركة</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerTitle"
+                      value="الغوالي"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">وصف الشركة</label>
+                    <textarea class="form-control mb-2" id="footerDescription">
+شريكك الموثوق في الإمارات العربية المتحدة</textarea
+                    >
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان "روابط سريعة"</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerquickLinksTitle"
+                      value="روابط سريعة"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان "تابعنا"</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerfollowUsTitle"
+                      value="تابعنا"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">رابط "الرئيسية"</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerHomeLink"
+                      value="الرئيسية"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">رابط "من نحن"</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerAboutLink"
+                      value="من نحن"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">رابط "الخدمات"</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerServicesLink"
+                      value="الخدمات"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">رابط "تواصل معنا"</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footerContactLink"
+                      value="تواصل معنا"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="control-label">نص حقوق الطبع</label>
+                    <input
+                      class="form-control mb-2"
+                      id="footercopyrightText"
+                      value="© 2024 الغوالي. جميع الحقوق محفوظة."
+                    />
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('footer')">
+                <i class="fas fa-save"></i> حفظ نصوص الفوتر
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Tab -->
+        <div class="tab-pane fade" id="contact-tab">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <h2 class="section-title">معلومات التواصل</h2>
+          </div>
+          <div class="section-content">
+            <div class="control-card">
+              <div class="control-header">
+                <div class="control-icon">
+                  <i class="fas fa-info-circle"></i>
+                </div>
+                <h3 class="control-title">معلومات التواصل الأساسية</h3>
+              </div>
+              <div class="text-control-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان قسم التواصل</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactTitle"
+                      value="ساعات العمل وموقعنا"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">عنوان ساعات العمل</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactworkingHoursTitle"
+                      value="مواعيد عملنا"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">أيام العمل</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactweekdaysLabel"
+                      value="السبت - الخميس:"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">ساعات أيام العمل</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactweekdaysTime"
+                      value="8:00 ص - 8:00 م"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">يوم الجمعة</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactfridayLabel"
+                      value="الجمعة:"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">ساعات يوم الجمعة</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactfridayTime"
+                      value="2:00 م - 8:00 م"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">رقم الهاتف</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactPhone"
+                      value="+971 XX XXX XXXX"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="control-label">البريد الإلكتروني</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactEmail"
+                      value="info@alghawali.ae"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="control-label">العنوان</label>
+                    <input
+                      class="form-control mb-3"
+                      id="contactAddress"
+                      value="دبي، الإمارات العربية المتحدة"
+                    />
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-success" onclick="saveText('contact')">
+                <i class="fas fa-save"></i> حفظ معلومات التواصل
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script type="module" src="../js/full-control.js"></script>
+  </body>
+</html>
